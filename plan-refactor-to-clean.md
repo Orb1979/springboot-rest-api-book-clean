@@ -15,6 +15,8 @@ Database
 
 I would like to transform it to a clean architecture:
 ```
+## Dependency direction
+
 Presentation
     |
     | controllers call *UseCase interfaces, import DTOs from Application
@@ -41,6 +43,22 @@ Infrastructure
             |
             v
         Database
+        
+        
+## Runtime call flow   
+
+    BookController (web)
+        │
+        ▼
+    BookService (application)  < ─── > runs domain behavior
+        │
+        │  calls the port (interface declared in domain, implemented in infrastructure):
+        │ 
+        ▼
+    BookRepositoryImpl (infrastructure)
+        ▼
+    SpringDataBookRepository → Database
+ 
 ```
 
 Choices:
