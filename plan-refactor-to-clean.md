@@ -50,6 +50,7 @@ Infrastructure
     |
     +--> BookRepositoryImpl (adapter)
             |
+            | delegates to: `private final SpringDataBookRepository delegate`
             v
         SpringDataBookRepository (extends JpaRepository)
             |
